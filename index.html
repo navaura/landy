@@ -33,7 +33,7 @@ Built in India. Deployed for scale. Navaura Arctiq.
   <meta name="twitter:image" content="https://navaura.in/assets/images/twitter-card.png">
 
   <!-- Additional Meta -->
-  <meta name="theme-color" content="#030303">
+  <meta name="theme-color" content="#000000">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -90,13 +90,13 @@ Built in India. Deployed for scale. Navaura Arctiq.
 
   <style>
     :root {
-      --bg: #0a0a0a;
-      --fg: #f5f5f5;
+      --bg: #000000;
+      --fg: #ffffff;
       --accent: #ffffff;
-      --dim: #666;
-      --border: #222;
-      --font-mono: 'Courier New', monospace;
-      --font-sans: system-ui, -apple-system, sans-serif;
+      --dim: #aaaaaa;
+      --border: #1a1a1a;
+      --font-mono: 'Space Mono', 'Courier New', monospace;
+      --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
     }
 
     * {
@@ -106,103 +106,164 @@ Built in India. Deployed for scale. Navaura Arctiq.
     }
 
     body {
-      background: var(--bg);
+      background: #000000;
       color: var(--fg);
       font-family: var(--font-sans);
       line-height: 1.6;
       overflow-x: hidden;
     }
 
-    .bg-grid {
-      position: fixed;
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* FULL SCREEN HERO SECTION WITH IMAGE BACKGROUND & TEXT OVERLAY */
+    .hero {
+      position: relative;
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 7rem 0 4rem;
+      background: #000000;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* CONTAINER FLUID TO SCREEN SIZE */
+    .container {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 5rem);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* BACKGROUND DUAL-IMAGE CANVAS CONTAINER */
+    .hero-bg-visual {
+      position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background-image: 
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 50px 50px;
-      opacity: 0.3;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      position: relative;
       z-index: 1;
+      pointer-events: auto;
     }
 
-    /* HERO SECTION */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 2rem 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Logo Watermark */
-    .hero::before {
-      content: '';
+    /* BASE TOP LAYER: HERO1.PNG */
+    .hero-layer-top {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 60%;
-      max-width: 700px;
-      height: 60%;
-      background-image: url('./logow.png');
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: 0.03;
-      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      background: #000000;
+    }
+
+    /* BEHIND REVEAL LAYER: HERO2.PNG */
+    .hero-layer-behind {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      background: #000000;
+      /* CSS Radial Mask with Ultra-Smooth Soft Edge Feathering */
+      mask-image: radial-gradient(circle var(--mask-radius, 240px) at var(--mask-x, -500px) var(--mask-y, -500px), black 0%, rgba(0, 0, 0, 0.75) 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle var(--mask-radius, 240px) at var(--mask-x, -500px) var(--mask-y, -500px), black 0%, rgba(0, 0, 0, 0.75) 50%, transparent 100%);
+      will-change: mask-image, -webkit-mask-image;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: brightness(0.65) contrast(1.1);
+    }
+
+    /* DARK OVERLAY TINT TO GUARANTEE SHARP TEXT READABILITY */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: radial-gradient(circle at center, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.85) 90%),
+                  linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.85) 100%);
       pointer-events: none;
     }
 
-    .hero .container {
+    /* CURSOR RETICLE FOLLOWER — SOFT AMBIENT GLOW WITH NO HARD BORDER OR EDGE RING */
+    .hero-cursor-ring {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 480px;
+      height: 480px;
+      margin-top: -240px;
+      margin-left: -240px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 75%);
+      box-shadow: 0 0 60px rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transform: translate(var(--mask-x, -500px), var(--mask-y, -500px));
+      transition: opacity 0.3s ease;
+    }
+
+    .hero:hover .hero-cursor-ring,
+    .hero.touch-active .hero-cursor-ring {
+      opacity: 1;
+    }
+
+    /* HERO TEXT & CONTENT OVERLAY */
+    .hero-content {
       position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-      width: 100%;
+      z-index: 10;
+      max-width: min(680px, 55vw);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      pointer-events: auto;
+      text-align: left;
+      align-items: flex-start;
     }
 
     @media (max-width: 968px) {
-      .hero .container {
-        grid-template-columns: 1fr;
-        gap: 3rem;
+      .hero-content {
+        max-width: 100%;
       }
-    }
-
-    .hero-left {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
     }
 
     .hero-tagline {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: clamp(0.65rem, 1vw, 0.8rem);
       color: var(--dim);
-      letter-spacing: 0.15em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      margin-bottom: 2rem;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 0.4rem 0.8rem;
+      border-left: 2px solid #ffffff;
+      width: fit-content;
+      backdrop-filter: blur(8px);
+      border-radius: 0 4px 4px 0;
     }
 
     .hero h1 {
-      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-size: clamp(2.8rem, 6.5vw, 5.8rem);
       font-weight: 900;
-      line-height: 0.95;
+      line-height: 0.92;
       letter-spacing: -0.03em;
       margin: 0;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
     }
 
     .hero h1 .line {
@@ -210,70 +271,92 @@ Built in India. Deployed for scale. Navaura Arctiq.
     }
 
     .hero h1 .line-solid {
-      color: var(--fg);
+      color: #ffffff;
     }
 
     .hero h1 .line-outline {
       color: transparent;
-      -webkit-text-stroke: 2px var(--fg);
-      text-stroke: 2px var(--fg);
-    }
-
-    .hero-right {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      justify-content: center;
+      -webkit-text-stroke: 2px #ffffff;
+      text-stroke: 2px #ffffff;
     }
 
     .hero-desc {
-      font-size: 1rem;
-      color: var(--dim);
+      font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+      color: #dddddd;
       line-height: 1.8;
-      max-width: 500px;
+      max-width: 580px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .cta-group {
       display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      align-items: flex-start;
+      flex-direction: row;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
     }
 
     .btn-primary, .btn-secondary {
-      padding: 1rem 2.5rem;
+      padding: 1.1rem 2.4rem;
       text-decoration: none;
-      font-weight: 600;
-      border-radius: 0;
-      transition: all 0.3s ease;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       display: inline-block;
       font-family: var(--font-mono);
       font-size: 0.85rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       width: fit-content;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: var(--bg);
-      border: 2px solid var(--accent);
+      background: #ffffff;
+      color: #000000;
+      border: 2px solid #ffffff;
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
     }
 
     .btn-primary:hover {
       background: transparent;
-      color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
     }
 
     .btn-secondary {
-      border: 2px solid var(--fg);
-      color: var(--fg);
-      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
     }
 
     .btn-secondary:hover {
-      background: var(--fg);
-      color: var(--bg);
+      border-color: #ffffff;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .layer-badge {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      padding: 0.5rem 1rem;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #bbbbbb;
+      letter-spacing: 0.1em;
+      z-index: 12;
+      pointer-events: none;
     }
 
     /* SECTIONS */
@@ -307,16 +390,17 @@ Built in India. Deployed for scale. Navaura Arctiq.
     }
 
     .grid-cell {
-      background: rgba(255, 255, 255, 0.02);
+      background: #050505;
       border: 1px solid var(--border);
-      padding: 2rem;
+      padding: 2.5rem 2rem;
       border-radius: 8px;
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .grid-cell:hover {
-      border-color: var(--accent);
+      border-color: #444444;
       transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
     }
 
     .span-4 { grid-column: span 4; }
@@ -328,21 +412,22 @@ Built in India. Deployed for scale. Navaura Arctiq.
     }
 
     .module-icon {
-      font-size: 2.5rem;
+      font-size: 2.2rem;
       display: block;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
       color: var(--fg);
     }
 
     .grid-cell h3 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      margin-bottom: 0.85rem;
       color: var(--accent);
     }
 
     .grid-cell p {
       color: var(--dim);
-      line-height: 1.8;
+      line-height: 1.7;
+      font-size: 0.95rem;
     }
 
     /* METRICS */
@@ -355,42 +440,50 @@ Built in India. Deployed for scale. Navaura Arctiq.
 
     .metric-card {
       text-align: center;
-      padding: 2rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--accent);
+      padding: 2.5rem 1.5rem;
+      background: #050505;
+      border: 1px solid var(--border);
       border-radius: 8px;
+      transition: border-color 0.3s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--accent);
     }
 
     .metric-val {
       display: block;
-      font-size: 3rem;
+      font-size: 3.2rem;
       font-weight: 900;
       color: var(--accent);
       margin-bottom: 0.5rem;
+      line-height: 1;
     }
 
     /* TECH STACK */
     .stack-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.85rem;
       margin-top: 2rem;
     }
 
     .tech-pill {
       padding: 0.75rem 1.5rem;
-      background: rgba(255, 255, 255, 0.05);
+      background: #050505;
       border: 1px solid var(--border);
       border-radius: 50px;
       font-family: var(--font-mono);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       transition: all 0.3s ease;
+      color: #cccccc;
     }
 
     .tech-pill:hover {
       border-color: var(--accent);
       color: var(--accent);
       transform: translateY(-2px);
+      background: #0a0a0a;
     }
 
     /* BLOG SECTION */
@@ -402,7 +495,7 @@ Built in India. Deployed for scale. Navaura Arctiq.
     }
 
     .blog-card {
-      background: rgba(255, 255, 255, 0.02);
+      background: #050505;
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
@@ -413,7 +506,7 @@ Built in India. Deployed for scale. Navaura Arctiq.
     }
 
     .blog-card:hover {
-      border-color: var(--accent);
+      border-color: #555555;
       transform: translateY(-4px);
     }
 
@@ -422,6 +515,11 @@ Built in India. Deployed for scale. Navaura Arctiq.
       height: 200px;
       object-fit: cover;
       filter: grayscale(100%);
+      transition: filter 0.3s ease;
+    }
+
+    .blog-card:hover .blog-image {
+      filter: grayscale(0%);
     }
 
     .blog-content {
@@ -429,7 +527,7 @@ Built in India. Deployed for scale. Navaura Arctiq.
     }
 
     .blog-title {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       margin-bottom: 0.5rem;
       color: var(--fg);
     }
@@ -438,6 +536,7 @@ Built in India. Deployed for scale. Navaura Arctiq.
       color: var(--dim);
       margin-bottom: 1rem;
       line-height: 1.6;
+      font-size: 0.9rem;
     }
 
     .blog-meta {
@@ -459,7 +558,7 @@ Built in India. Deployed for scale. Navaura Arctiq.
       color: var(--dim);
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.02);
+      background: #050505;
     }
 
     .blog-error h3 {
@@ -471,7 +570,7 @@ Built in India. Deployed for scale. Navaura Arctiq.
     .reveal {
       opacity: 0;
       transform: translateY(30px);
-      transition: all 0.8s ease;
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .reveal.active {
@@ -481,37 +580,566 @@ Built in India. Deployed for scale. Navaura Arctiq.
   </style>
 </head>
 <body>
-  <div class="bg-grid"></div>
-  
+
   <!-- Navigation Placeholder -->
   <div id="navigation-placeholder"></div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-left">
-        <div class="hero-tagline">NAVAURA™ ARCTIQ // INFRASTRUCTURE, NOT SOFTWARE</div>
-        <h1>
-          <span class="line line-solid">SYSTEMS</span>
-          <span class="line line-outline">THAT</span>
-          <span class="line line-solid">REMOVE</span>
-          <span class="line line-solid">WORK</span>
-        </h1>
-      </div>
+  <!-- FULLSCREEN HERO SECTION -->
+  <section class="hero" id="heroSection">
+    
+    <!-- FULLSCREEN DUAL-IMAGE BACKGROUND CANVAS LAYER -->
+    <div class="hero-bg-visual">
       
-      <div class="hero-right">
-        <p class="hero-desc">
-          We design automation-first digital systems that replace manual processes, reduce operational friction, and scale without proportional effort.
-        </p>
-        <div class="cta-group">
-  <a href="#" class="chatui btn-primary">Deploy a System</a>
-  <a href="./company/contact" class="btn-secondary">Request Access</a>
-        </div>
+      <!-- TOP BASE LAYER: HERO1.PNG -->
+      <div class="hero-layer-top">
+        <img src="https://navaura.in/assets/images/hero1U.webp" alt="Navaura Hero Primary Background" class="hero-img">
+      </div>
+
+      <!-- BEHIND REVEAL LAYER: HERO2.PNG (Revealed by cursor mask) -->
+      <div class="hero-layer-behind" id="heroRevealLayer">
+        <img src="https://navaura.in/assets/images/hero2U.webp" alt="Navaura Hero Secondary Background Revealed" class="hero-img">
+      </div>
+<style>
+    :root {
+      --bg: #000000;
+      --fg: #ffffff;
+      --accent: #ffffff;
+      --dim: #aaaaaa;
+      --border: #1a1a1a;
+      --font-mono: 'Space Mono', 'Courier New', monospace;
+      --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000000;
+      color: var(--fg);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* CONTAINER FLUID TO SCREEN SIZE */
+    .container {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 5rem);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* FULL SCREEN HERO SECTION WITH IMAGE BACKGROUND & TEXT OVERLAY */
+    .hero {
+      position: relative;
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7rem 0 4rem;
+      background: #000000;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* BACKGROUND DUAL-IMAGE CANVAS CONTAINER */
+    .hero-bg-visual {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    /* BASE TOP LAYER: HERO1.PNG */
+    .hero-layer-top {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      background: #000000;
+    }
+
+    /* BEHIND REVEAL LAYER: HERO2.PNG */
+    .hero-layer-behind {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      background: #000000;
+      /* CSS Radial Mask with Ultra-Smooth Soft Edge Feathering */
+      mask-image: radial-gradient(circle var(--mask-radius, 240px) at var(--mask-x, -500px) var(--mask-y, -500px), black 0%, rgba(0, 0, 0, 0.75) 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle var(--mask-radius, 240px) at var(--mask-x, -500px) var(--mask-y, -500px), black 0%, rgba(0, 0, 0, 0.75) 50%, transparent 100%);
+      will-change: mask-image, -webkit-mask-image;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: brightness(0.65) contrast(1.1);
+    }
+
+    /* DARK OVERLAY TINT TO GUARANTEE SHARP TEXT READABILITY */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: radial-gradient(circle at center, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.85) 90%),
+                  linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.85) 100%);
+      pointer-events: none;
+    }
+
+    /* CURSOR RETICLE FOLLOWER — SOFT AMBIENT GLOW WITH NO HARD BORDER OR EDGE RING */
+    .hero-cursor-ring {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 480px;
+      height: 480px;
+      margin-top: -240px;
+      margin-left: -240px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 75%);
+      box-shadow: 0 0 60px rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transform: translate(var(--mask-x, -500px), var(--mask-y, -500px));
+      transition: opacity 0.3s ease;
+    }
+
+    .hero:hover .hero-cursor-ring,
+    .hero.touch-active .hero-cursor-ring {
+      opacity: 1;
+    }
+
+    /* HERO TEXT & CONTENT OVERLAY — MODERN TWO-COLUMN SPLIT GRID */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1320px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      pointer-events: auto;
+      text-align: left;
+      align-items: end;
+    }
+
+    @media (min-width: 992px) {
+      .hero-content {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 4rem;
+      }
+    }
+
+    /* Left Column Container for Tag & Title */
+    .hero-header-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    /* Right Column Container for Description & CTAs */
+    .hero-action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-mono);
+      font-size: clamp(0.65rem, 1vw, 0.8rem);
+      color: var(--dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 0.4rem 0.8rem;
+      border-left: 2px solid #ffffff;
+      width: fit-content;
+      backdrop-filter: blur(8px);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6.5vw, 5.8rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      margin: 0;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero h1 .line {
+      display: block;
+    }
+
+    .hero h1 .line-solid {
+      color: #ffffff;
+    }
+
+    .hero h1 .line-outline {
+      color: transparent;
+      -webkit-text-stroke: 2px #ffffff;
+      text-stroke: 2px #ffffff;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+      color: #dddddd;
+      line-height: 1.8;
+      width: 100%;
+      max-width: 540px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 1.25rem 1.5rem;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: row;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 1.1rem 2.4rem;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      width: fit-content;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #000000;
+      border: 2px solid #ffffff;
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: #ffffff;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-secondary {
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-secondary:hover {
+      border-color: #ffffff;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .layer-badge {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      padding: 0.5rem 1rem;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #bbbbbb;
+      letter-spacing: 0.1em;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      margin-bottom: 3rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* GRID LAYOUT */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .grid-cell {
+      background: #050505;
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      border-radius: 8px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .grid-cell:hover {
+      border-color: #444444;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+
+    @media (max-width: 768px) {
+      .span-4, .span-6 { grid-column: span 12; }
+    }
+
+    .module-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 1.25rem;
+      color: var(--fg);
+    }
+
+    .grid-cell h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.85rem;
+      color: var(--accent);
+    }
+
+    .grid-cell p {
+      color: var(--dim);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    /* METRICS */
+    .metrics-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .metric-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: #050505;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.3s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--accent);
+    }
+
+    .metric-val {
+      display: block;
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+
+    /* TECH STACK */
+    .stack-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    .tech-pill {
+      padding: 0.75rem 1.5rem;
+      background: #050505;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      color: #cccccc;
+    }
+
+    .tech-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      background: #0a0a0a;
+    }
+
+    /* BLOG SECTION */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .blog-card {
+      background: #050505;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      display: block;
+    }
+
+    .blog-card:hover {
+      border-color: #555555;
+      transform: translateY(-4px);
+    }
+
+    .blog-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: filter 0.3s ease;
+    }
+
+    .blog-card:hover .blog-image {
+      filter: grayscale(0%);
+    }
+
+    .blog-content {
+      padding: 1.5rem;
+    }
+
+    .blog-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--fg);
+    }
+
+    .blog-summary {
+      color: var(--dim);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .blog-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    .blog-loading {
+      text-align: center;
+      padding: 3rem;
+      color: var(--dim);
+      font-family: var(--font-mono);
+    }
+
+    .blog-error {
+      text-align: center;
+      padding: 3rem;
+      color: var(--dim);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #050505;
+    }
+
+    .blog-error h3 {
+      color: var(--fg);
+      margin-bottom: 1rem;
+    }
+
+    /* REVEAL ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+      <!-- GRADIENT VIGNETTE OVERLAY FOR OPTIMAL CONTRAST -->
+      <div class="hero-vignette"></div>
+
+      <!-- GLOWING CURSOR FOLLOWER RETICLE -->
+      <div class="hero-cursor-ring" id="heroCursorRing"></div>
+    </div>
+
+    <!-- TEXT & CONTENT OVERLAY DIRECTLY ABOVE BACKGROUND IMAGE -->
+<div class="container">
+  <div class="hero-content">
+    
+    <!-- LEFT COLUMN: Headline & Tagline -->
+    <div class="hero-header-group">
+      <div class="hero-tagline">NAVAURA™ ARCTIQ // INFRASTRUCTURE, NOT SOFTWARE</div>
+      <h1>
+        <span class="line line-solid">SYSTEMS</span>
+        <span class="line line-outline">THAT</span>
+        <span class="line line-solid">REMOVE</span>
+        <span class="line line-solid">WORK</span>
+      </h1>
+    </div>
+
+    <!-- RIGHT COLUMN: Description & Buttons -->
+    <div class="hero-action-group">
+      <p class="hero-desc">
+        We design automation-first digital systems that replace manual processes, reduce operational friction, and scale without proportional effort.
+      </p>
+      <div class="cta-group">
+        <a href="#" class="chatui btn-primary">Deploy a System</a>
+        <a href="./company/contact" class="btn-secondary">Request Access</a>
       </div>
     </div>
+
+  </div>
+</div>
+
+
   </section>
 
-  <!-- MODULES -->
+  <!-- MODULES SECTION -->
   <section id="modules">
     <div class="container">
       <span class="mono-label">01 // Deployment Architecture</span>
@@ -629,7 +1257,7 @@ Built in India. Deployed for scale. Navaura Arctiq.
     </div>
   </section>
 
-  <p style="text-align:center; font-family: var(--font-mono); font-size:0.75rem; color:var(--dim); margin-top:4rem;">
+  <p style="text-align:center; font-family: var(--font-mono); font-size:0.75rem; color:var(--dim); margin-top:4rem; padding-bottom: 2rem;">
     Manual work scales cost. Systems scale control.
   </p>
 
@@ -637,6 +1265,83 @@ Built in India. Deployed for scale. Navaura Arctiq.
   <div id="footer-placeholder"></div>
 
   <script>
+    // Smooth Full-Screen Interactive Radial Mask Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const hero = document.getElementById('heroSection');
+      const revealLayer = document.getElementById('heroRevealLayer');
+      const cursorRing = document.getElementById('heroCursorRing');
+
+      if (!hero || !revealLayer) return;
+
+      let mouseX = -500;
+      let mouseY = -500;
+      let currentX = -500;
+      let currentY = -500;
+      let isHovered = false;
+      let animFrameId = null;
+
+      // Linear Interpolation for Smooth Cursor Motion
+      function lerp(start, end, factor) {
+        return start + (end - start) * factor;
+      }
+
+      function updateMask() {
+        if (isHovered) {
+          currentX = lerp(currentX, mouseX, 0.15);
+          currentY = lerp(currentY, mouseY, 0.15);
+        } else {
+          // Fade offscreen smoothly
+          currentX = lerp(currentX, -500, 0.08);
+          currentY = lerp(currentY, -500, 0.08);
+        }
+
+        revealLayer.style.setProperty('--mask-x', `${currentX}px`);
+        revealLayer.style.setProperty('--mask-y', `${currentY}px`);
+
+        if (cursorRing) {
+          cursorRing.style.setProperty('--mask-x', `${currentX}px`);
+          cursorRing.style.setProperty('--mask-y', `${currentY}px`);
+        }
+
+        animFrameId = requestAnimationFrame(updateMask);
+      }
+
+      function handleMove(e) {
+        const rect = hero.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+        mouseX = clientX - rect.left;
+        mouseY = clientY - rect.top;
+
+        if (!isHovered) {
+          isHovered = true;
+          hero.classList.add('touch-active');
+        }
+      }
+
+      function handleLeave() {
+        isHovered = false;
+        hero.classList.remove('touch-active');
+      }
+
+      hero.addEventListener('mousemove', handleMove);
+      hero.addEventListener('mouseleave', handleLeave);
+      
+      hero.addEventListener('touchstart', (e) => {
+        handleMove(e);
+      }, { passive: true });
+      
+      hero.addEventListener('touchmove', (e) => {
+        handleMove(e);
+      }, { passive: true });
+      
+      hero.addEventListener('touchend', handleLeave);
+
+      // Start animation loop
+      animFrameId = requestAnimationFrame(updateMask);
+    });
+
     // Load Navigation and Initialize Interactions
     fetch('/nav.html')
       .then(response => response.text())
@@ -681,13 +1386,15 @@ Built in India. Deployed for scale. Navaura Arctiq.
             });
           }
 
-          window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-              navBar.classList.add('scrolled');
-            } else {
-              navBar.classList.remove('scrolled');
-            }
-          });
+          if (navBar) {
+            window.addEventListener('scroll', () => {
+              if (window.scrollY > 50) {
+                navBar.classList.add('scrolled');
+              } else {
+                navBar.classList.remove('scrolled');
+              }
+            });
+          }
 
           // Set Active Link State
           function setActiveState() {
@@ -720,6 +1427,7 @@ Built in India. Deployed for scale. Navaura Arctiq.
     
     async function loadBlogs() {
       const blogList = document.getElementById('blog-list');
+      if (!blogList) return;
       
       try {
         const response = await fetch(`${BACKEND_URL}/api/blogs`);
@@ -819,17 +1527,18 @@ Built in India. Deployed for scale. Navaura Arctiq.
     
     loadBlogs();
   </script>
+
   <!-- Begin Inspectlet Tracking Code -->
-<script type="text/javascript">
-(function() {
-window.__insp = window.__insp || [];
-__insp.push(['wid', 1051709344]);
-var ldinsp = function(){
-if(typeof window.__inspld != "undefined") return; window.__inspld = 1; var insp = document.createElement('script'); insp.type = 'text/javascript'; insp.async = true; insp.id = "inspsync"; insp.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://cdn.inspectlet.com/inspectlet.js?wid=1051709344&r=' + Math.floor(new Date().getTime()/3600000); var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(insp, x); };
-setTimeout(ldinsp, 0);
-})();
-</script>
-<!-- End Inspectlet Tracking Code -->
+  <script type="text/javascript">
+  (function() {
+  window.__insp = window.__insp || [];
+  __insp.push(['wid', 1051709344]);
+  var ldinsp = function(){
+  if(typeof window.__inspld != "undefined") return; window.__inspld = 1; var insp = document.createElement('script'); insp.type = 'text/javascript'; insp.async = true; insp.id = "inspsync"; insp.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://cdn.inspectlet.com/inspectlet.js?wid=1051709344&r=' + Math.floor(new Date().getTime()/3600000); var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(insp, x); };
+  setTimeout(ldinsp, 0);
+  })();
+  </script>
+  <!-- End Inspectlet Tracking Code -->
   <script src="/chatui.js"></script>
 </body>
 </html>
